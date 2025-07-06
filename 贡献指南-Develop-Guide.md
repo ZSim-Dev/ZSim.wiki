@@ -10,7 +10,6 @@ ZSim分为两个主要入口模块，即`webui.py`和`main.py`，分别为临时
 
 ## WebUI 框架
 
-- UI与CLI交互依赖`subprocess`模块直接使用命令行拼接，并捕获stdout获取输出，因此这对应用打包造成了不小困扰
 - 现阶段UI使用`Streamlit`为Web框架，`Plotly`作为绘图工具
 - UI部分是配置与启动并行模式的唯一入口
 
