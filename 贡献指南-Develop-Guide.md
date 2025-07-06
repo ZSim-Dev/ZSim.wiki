@@ -12,6 +12,7 @@ ZSim分为两个主要入口模块，即`webui.py`和`main.py`，分别为临时
 
 - 现阶段UI使用`Streamlit`为Web框架，`Plotly`作为绘图工具
 - UI部分是配置与启动并行模式的唯一入口
+- WebUI启动的模拟使用`concurrent.futures.ProcessPoolExecutor`直接运行模拟器对象，因此并不依赖CLI传递参数
 
 > UI部分的逻辑较为清晰，也并非ZSim的核心，所以不多介绍
 
