@@ -62,7 +62,7 @@ APL的核心代码位于`zsim\sim_progress\Preload`下的apl_unit以及APLModule
 
 - 后置处理：最终，APL会返回 **首个自检通过** 的APL子单元的结果（`APLUnit.result`）。但是实际游玩过程中，玩家做出的操作也时常会被替换、覆盖（比如快支亮起时切人总是会打出快支二不能打出其他技能，弹刀同理），所以APL的输出结果并不能直接上交，而是需要经过 `ActionReplaceManager` 再处理，Manager位于`APLModule\ActionReplaceManager.py`
 
-- 输出：整个APL模块输出的结果是一个`SkillNode`，并且交由Preload的后续步骤处理。注意：该SkillNode与整个模拟器后续运行过程中使用的SkillNode是不一致的，由于APL的输出结果未必会被Preload采纳（举例说明：脑子和手很想在第二帧就打出后续技能但实际上游戏程序并不会受理这个操作，因为上个动作还未结束或是其他原因），所以最后由Preload抛出、流通与整个ZSim流程中的SkillNode是重新构造过的。
+- 输出：整个APL模块输出的结果是一个`SkillNode`，并且交由Preload的后续步骤处理。注意：该SkillNode与整个模拟器后续运行过程中使用的SkillNode是不一致的（`UUID`不同），由于APL的输出结果未必会被Preload采纳（举例说明：脑子和手很想在第二帧就打出后续技能但实际上游戏程序并不会受理这个操作，因为上个动作还未结束或是其他原因），所以最后由Preload抛出、流通于整个ZSim流程中的`SkillNode`是重新构造过的。
 
 > _另外需要强调的是APL和Preload的协作方式：_
 > _APL作为模拟“玩家大脑”的存在，是每个tick都会运行的——这意味着它每个Tick都会抛出当前tick的最优操作（这是合轴功能实现的基础），而整个Preload结构则负责审查当前tick APL模块的想法是否能够实现。_
