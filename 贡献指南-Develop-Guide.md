@@ -1,6 +1,6 @@
 This page does not have an English version yet.
 
-[查看计划与规范](https://github.com/ZZZSimulator/ZSim/wiki)
+[查看开发计划](https://github.com/ZZZSimulator/ZSim/projects)
 # ZSim 贡献指南
 
 本页为简要概述ZSim基础架构
