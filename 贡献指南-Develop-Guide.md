@@ -112,7 +112,7 @@ flowchart TD
     
     subgraph Execution阶段
         F1[执行动作]
-        F2[更新状态 (Buff, Debuff, HP等)]
+        F2[更新状态 Buff, Debuff, HP等]
         F3[记录伤害/治疗]
         F1 --> F2
         F2 --> F3
