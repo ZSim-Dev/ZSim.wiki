@@ -44,8 +44,8 @@ flowchart TD
     D --> E[Action Selection 阶段]
     E --> F[Execution 阶段]
     F --> G{战斗是否结束?}
-    G -->|否| C
-    G -->|是| H[生成报告]
+    G -- 否 --> C
+    G -- 是 --> H[生成报告]
     H --> I[程序结束]
 
     subgraph 初始化
